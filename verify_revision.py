@@ -39,7 +39,7 @@ with (DEST/'summary.csv').open('w',newline='') as f, (DEST/'paired.csv').open('w
         indices=np.random.default_rng(448).integers(0,len(d),(10000,len(d)))
         lo,hi=np.percentile(d[indices].mean(1),[2.5,97.5],axis=0)
         for j,metric in enumerate(fields[:6]):
-            b.writerow([*k,metric,*[f'{v:.6f}' for v in (d[:,j].mean(),lo[j],hi[j])],int((d[:,j]>0).sum())])
+            b.writerow([*k,metric,*[f'{v:.6f}' for v in (d[:,j].mean(),lo[j],hi[j])],int((d[:,j]>1e-9).sum())])
 # Reconstruct the 70-question forms, with independent loop-based pair scoring.
 for seed in TEST:
     raw,ref=panel('main',seed)

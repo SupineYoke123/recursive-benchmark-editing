@@ -48,11 +48,11 @@ def summarize(data):
     with (DEST/'contrasts.csv').open('w',newline='') as f:
         w=csv.writer(f,lineterminator='\n')
         w.writerow('policy minus metric mean low high positive_draws'.split())
-        for j,k in [(3,1),(3,0),(3,2),(2,1),(2,0)]:
+        for j,k in [(3,1),(3,0),(3,2),(2,1),(2,0),(1,0)]:
             for i,key in enumerate(FIELDS):
                 d=means[:,j,i]-means[:,k,i]
                 lo,hi=np.percentile(d[draws].mean(1),[2.5,97.5])
-                w.writerow([NAMES[j],NAMES[k],key,*[f'{v:.6f}' for v in (d.mean(),lo,hi)],(d>0).sum()])
+                w.writerow([NAMES[j],NAMES[k],key,*[f'{v:.6f}' for v in (d.mean(),lo,hi)],(d>1e-9).sum()])
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
