@@ -1,0 +1,3 @@
+task,random,edit,greedy,resolved_win,resolved_loss,introduced_win,introduced_loss,net_flip,within_random,within_edit,cross_random,cross_edit,edit_calibrated_mae,greedy_calibrated_mae
+optdigits,82.19444,87.58730,86.85913,9.61111,2.28175,2.84921,1.63095,2.33730,83.12500,90.47917,81.82222,86.43056,4.69092,5.41947
+pendigits,85.49603,88.98611,88.45238,6.11508,1.93254,2.73413,1.67460,1.92857,82.01389,85.70139,86.88889,90.30000,5.83759,6.68679
