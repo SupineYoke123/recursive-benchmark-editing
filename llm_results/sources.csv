@@ -1,0 +1,17 @@
+group,model,raw,eligible,aligned,invalid,correct
+Llama,Meta-Llama-3-8B-Instruct,12032,11282,8615,585,3527
+Llama,Meta-Llama-3-70B-Instruct,12187,11423,8615,402,5107
+Qwen,Qwen1.5-7B-Chat,12032,11282,8615,1737,2423
+Qwen,Qwen1.5-72B-Chat,12032,11282,8615,1394,4220
+Mistral,Mistral-7B-Instruct-v0.2,12032,11282,8615,1436,2591
+Mistral,Mixtral-8x7B-Instruct-v0.1,12032,11282,8615,892,3725
+GPT,gpt-4o-mini,12032,11281,8615,1,5574
+GPT,gpt-4o-2024-08-06,12032,11281,8615,49,6518
+Claude,claude-3-5-haiku-20241022,12032,11281,8615,27,5462
+Claude,claude-3-5-sonnet-20241022,12032,11281,8615,3,6736
+Gemini,gemini-1.5-flash-002,12012,11265,8615,54,5629
+Gemini,gemini-1.5-pro-002,12020,11269,8615,7,6113
+Yi,Yi-6B,12032,11282,8615,1011,2273
+Yi,Yi-34B,12032,11282,8615,637,3717
+DeepSeek,DeepSeek-Coder-V2,10394,9603,8615,14,5504
+DeepSeek,deepseek-chat-v2_5,12032,11281,8615,53,5707

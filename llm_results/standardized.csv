@@ -1,0 +1,4 @@
+task,Optdigits_weights,Pendigits_weights,MMLU_weights,equal_weights
+optdigits,5.39286,4.44295,2.83088,4.84010
+pendigits,4.47425,3.49008,1.81139,3.80690
+mmlu,-0.34424,-0.29513,-0.20196,-0.29690

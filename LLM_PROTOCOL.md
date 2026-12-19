@@ -1,0 +1,10 @@
+# MMLU-Pro extension | ARIS experiment plan
+
+Specified after the handwriting study and before LLM form scoring. This is an internal analysis plan, not an external preregistration. Preliminary inspection of archive formats indicated unequal item counts and missing extracted predictions.
+
+Question: does recursive editing transfer to frozen LLMs on a broader multitask test? Use five-shot archives pinned in mmlu_sources.json from TIGER-AI-Lab/MMLU-Pro. Eight provider/lineage groups of two, all 70 four-versus-four partitions. Grouping controls direct provider overlap but does not imply independent training data or ancestry.
+
+Align on subject, question, ordered options and key across models, excluding repeated stems to avoid pool/audit overlap. Missing or invalid predictions on retained items count as wrong. Never impute a correct answer. Preserve raw archive sizes, invalid counts and aligned counts for audit. No model calls. If schemas require changes, document them.
+
+Use 60 candidates per subject, with the remainder sealed as an audit set. Use the same selection logic, eight policies, ten sweeps and equal mixture as the handwriting study. Compare budgets of 2, 5 (primary), and 10 per subject across 12 seeded partitions. Primary endpoint: agreement of the held-out ordering with macro accuracy on disjoint questions, with form ties earning half credit. Report paired bootstrap intervals over the 12 pool seeds after averaging group splits. Compare against random and greedy separately. Measure ties and MAE. Secondary diagnostics: larger-gap pairs, within versus across providers, and sensitivity to failures of answer extraction. No inference about live endpoints, future versions, general model superiority or annotation savings.
+Before form scoring, the valid-only subset had just 37 engineering items. For the extraction sensitivity comparison use a candidate pool of 20 per subject on both full and valid-only data at the primary 70-item budget. This is a selected-population diagnostic because it conditions on answer availability across all models. Skip non-record entries and inconsistent gold indices.

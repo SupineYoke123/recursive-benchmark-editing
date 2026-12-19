@@ -74,11 +74,11 @@ def targets(x):
 
 def greedy(x,goal,k):
     # From scratch: one candidate per class per pass, no later revision.
-    ids=np.empty((10,k),int)
+    ids=np.empty((len(x),k),int)
     total=np.zeros(x.shape[-1])
     for j in range(k):
-        for c in range(10):
-            loss=((total+x[c]-(j*10+c+1)*goal)**2).sum(1)
+        for c in range(len(x)):
+            loss=((total+x[c]-(j*len(x)+c+1)*goal)**2).sum(1)
             loss[ids[c,:j]]=np.inf
             i=loss.argmin()
             ids[c,j]=i
@@ -86,18 +86,18 @@ def greedy(x,goal,k):
     return ids
 
 def edit(x,goal,k,frozen=False):
-    ids=np.tile(np.arange(k),(10,1))
-    r=x[np.arange(10)[:,None],ids].sum((0,1))-10*k*goal
+    ids=np.tile(np.arange(k),(len(x),1))
+    r=x[np.arange(len(x))[:,None],ids].sum((0,1))-len(x)*k*goal
     initial=r.copy()
     yield ids.copy()
     for step in range(10):
-        for c in range(10):
+        for c in range(len(x)):
             a=x[c,ids[c]]
             # Difference in squared residual for every remove/add pair.
             g=initial if frozen else r
             change=(x[c]@(2*g+1))[None,:]+(a@(1-2*g))[:,None]-2*(a@x[c].T)
             change[:,ids[c]]=np.inf
-            j,i=divmod(int(change.argmin()),60)
+            j,i=divmod(int(change.argmin()),x.shape[1])
             if change[j,i] < -1e-9:
                 r+=x[c,i]-a[j]
                 ids[c,j]=i
@@ -114,7 +114,7 @@ def forms(x,k):
         prev=np.inf
         for step,ids in enumerate(edit(x,target,k,name=='frozen')):
             if name!='frozen':
-                loss=np.square(x[np.arange(10)[:,None],ids].mean((0,1))-target).mean()
+                loss=np.square(x[np.arange(len(x))[:,None],ids].mean((0,1))-target).mean()
                 assert loss<=prev+1e-12
                 prev=loss
             if name=='edit' or step==10:

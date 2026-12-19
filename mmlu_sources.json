@@ -1,0 +1,114 @@
+[
+  {
+    "group": "Llama",
+    "model": "Meta-Llama-3-8B-Instruct",
+    "path": "eval_results/model_outputs_Meta-Llama-3-8B-Instruct_5shots.zip",
+    "sha": "c0ae57741c720933df647925d9e44d6fc529af77",
+    "size": 4422781
+  },
+  {
+    "group": "Llama",
+    "model": "Meta-Llama-3-70B-Instruct",
+    "path": "eval_results/model_outputs_Meta-Llama-3-70B-Instruct_5shots.zip",
+    "sha": "d20ec11c936f2ea1c113275de79129087aa46a03",
+    "size": 4372261
+  },
+  {
+    "group": "Qwen",
+    "model": "Qwen1.5-7B-Chat",
+    "path": "eval_results/model_outputs_Qwen1.5-7B-Chat_5shots.zip",
+    "sha": "6f74827c39b4ecfcb3daf4bce73be8f5436b251a",
+    "size": 4054339
+  },
+  {
+    "group": "Qwen",
+    "model": "Qwen1.5-72B-Chat",
+    "path": "eval_results/model_outputs_Qwen1.5-72B-Chat_5shots.zip",
+    "sha": "8f81fdff09f3713f6e50c7f604179159de128fd0",
+    "size": 4190708
+  },
+  {
+    "group": "Mistral",
+    "model": "Mistral-7B-Instruct-v0.2",
+    "path": "eval_results/model_outputs_Mistral-7B-Instruct-v0.2_5shots.zip",
+    "sha": "0ad9fff30996b32c3bc794d8dec77b4f6c6ca908",
+    "size": 3798841
+  },
+  {
+    "group": "Mistral",
+    "model": "Mixtral-8x7B-Instruct-v0.1",
+    "path": "eval_results/model_outputs_Mixtral-8x7B-Instruct-v0.1_5shots.zip",
+    "sha": "555ed4c26b7be28151b18587beda36679021a9f8",
+    "size": 3521102
+  },
+  {
+    "group": "GPT",
+    "model": "gpt-4o-mini",
+    "path": "eval_results/model_outputs_gpt-4o-mini_5shots.zip",
+    "sha": "578c72ff4900e467a579fb284a7c2a28e3eb698c",
+    "size": 6676254
+  },
+  {
+    "group": "GPT",
+    "model": "gpt-4o-2024-08-06",
+    "path": "eval_results/model_outputs_gpt-4o-2024-08-06_5shots.zip",
+    "sha": "b268319a90269875c875faa3bc01457b4b1815b9",
+    "size": 6896492
+  },
+  {
+    "group": "Claude",
+    "model": "claude-3-5-haiku-20241022",
+    "path": "eval_results/model_outputs_claude-3-5-haiku-20241022_5shots.json.zip",
+    "sha": "1cf6603085194ed136a75fb70fbdefc428fe3072",
+    "size": 5437605
+  },
+  {
+    "group": "Claude",
+    "model": "claude-3-5-sonnet-20241022",
+    "path": "eval_results/model_outputs_claude-3-5-sonnet-20241022_5shots.json.zip",
+    "sha": "7a90384c892463f340b34d6722fc134644a95e9c",
+    "size": 5593166
+  },
+  {
+    "group": "Gemini",
+    "model": "gemini-1.5-flash-002",
+    "path": "eval_results/model_outputs_gemini-1.5-flash-002_5shots.zip",
+    "sha": "9b348315aab1cface37b4339b72a2ed83a7c5b30",
+    "size": 3926017
+  },
+  {
+    "group": "Gemini",
+    "model": "gemini-1.5-pro-002",
+    "path": "eval_results/model_outputs_gemini-1.5-pro-002_5shots.zip",
+    "sha": "43d20af2a99677d6501457259c7ea54b2f83cbd9",
+    "size": 3554333
+  },
+  {
+    "group": "Yi",
+    "model": "Yi-6B",
+    "path": "eval_results/model_outputs_Yi-6B_5shots.zip",
+    "sha": "ca967ea1da1848c5b81cc05e1c0860f7414c41dd",
+    "size": 3206745
+  },
+  {
+    "group": "Yi",
+    "model": "Yi-34B",
+    "path": "eval_results/model_outputs_Yi-34B_5shots.zip",
+    "sha": "a76c23a341bde06a3f2d7174b12d801c343d6cb5",
+    "size": 3230333
+  },
+  {
+    "group": "DeepSeek",
+    "model": "DeepSeek-Coder-V2",
+    "path": "eval_results/model_outputs_DeepSeek-Coder-V2_5shots.zip",
+    "sha": "86f24a444054005c37253bd999aa3b44fa0821b2",
+    "size": 4011875
+  },
+  {
+    "group": "DeepSeek",
+    "model": "deepseek-chat-v2_5",
+    "path": "eval_results/model_outputs_deepseek-chat-v2_5_5shots.zip",
+    "sha": "c06ccabfdbaccbf1b3945771516ffa52773c0e23",
+    "size": 5371421
+  }
+]
