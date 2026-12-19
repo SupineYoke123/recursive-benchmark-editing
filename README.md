@@ -2,7 +2,38 @@
 
 Experiments on benchmark-side recursive self-improvement (RSI). The editor exchanges items within each digit class or subject using the response patterns of a fixed builder panel. Separate model groups and disjoint audit questions measure transfer.
 
-## MMLU-Pro replay
+## Improved MMLU-Pro selection (v2)
+
+The new selector replaces questions missed by both of the two highest-scoring builders. It never sees evaluation-group responses or audit questions. **Fixed coverage** selects the two builders once from the pool. **Dynamic coverage** updates them after each sweep using the average of pool and current form accuracy. At most one question per subject is exchanged in each sweep. The original mixed editor is retained for comparison.
+
+On 256 new random partitions of the same archived model responses at 70 questions, averaging all 70 builder/evaluation group splits per draw:
+
+| Policy | Pair agreement | Raw score MAE | Calibrated MAE |
+|---|---:|---:|---:|
+| Balanced random | 91.74% | 4.52 pp | 4.33 pp |
+| Original mixed | 92.17% | 4.14 pp | 3.79 pp |
+| Dynamic coverage | 92.62% | 9.42 pp | 3.46 pp |
+| Fixed coverage | 92.63% | 9.49 pp | 3.46 pp |
+
+Fixed coverage gains **0.46 pp [0.27, 0.65]** over mixed, using unrounded values. Dynamic coverage gains **0.46 pp [0.26, 0.65]**. The fixed versus dynamic interval includes zero. Raw coverage scores overestimate accuracy. We use raw scores for ranking and the same separate affine correction for every policy when estimating absolute accuracy. The interval reflects resampling partitions of one benchmark with the same models. The earlier 12-draw results below use different items per split and should not be subtracted from this table.
+
+### Reproduce v2 offline
+
+With the bundled matrix and NumPy installed, run these commands in the repository root.
+
+```sh
+python revise.py --workers 4
+python verify_revision.py
+python confirm.py --workers 4
+```
+
+For the final comparison alone, use `python confirm.py --summary-only` to aggregate the included per-panel data or `python confirm.py` to recompute all panels. See [protocol](REVISION_PROTOCOL.md), [confirmation](revision/confirmation.csv), [paired contrasts](revision/contrasts.csv), [development and 64-draw validation](revision/summary.csv) and [validation intervals](revision/paired.csv).
+
+- `revision/scores.csv.gz` contains development and 64-draw validation records. Seed indices are offsets from 202600. Policy label `revised` is dynamic coverage. Builder codes have leading zeros. Fractions are on [0,1], except signed bias, while sweep and replacement counts are integers.
+- `revision/confirmation.npz` contains unrounded rates and signed bias in a 256 × 70 × 4 × 7 array indexed by seed offset, group partition, policy and metric. The NPZ stores labels for all dimensions. Summary rates and error values are multiplied by 100. The final replacement column is the percent of original items replaced.
+- Neither selection nor calibration uses held-out model labels for fitting. The 12 original draws and 16 extra draws informed design. A separate 64-draw run informed the fixed-versus-dynamic choice. Final evaluation uses seeds 204600–204855 with no subsequent tuning. This is a test of random-split stability, with no new LLM inference.
+
+## Initial MMLU-Pro replay (12 draws)
 
 We align **16 actual five-shot model runs, 8,615 questions, 14 subjects and 137,840 response entries** from the [official MMLU-Pro archives](https://github.com/TIGER-AI-Lab/MMLU-Pro/tree/f418b116db00b065c2aea046518d8fcf74d39872/eval_results). The data are historical. No inference API, LLM subscription or local weights are required. These are scores on a filtered intersection using subject-macro accuracy. The original leaderboard uses its own evaluation conventions.
 
